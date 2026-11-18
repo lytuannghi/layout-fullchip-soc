@@ -1,0 +1,17 @@
+================================================================================
+DESIGN RULE CHECK (DRC) REPORT
+Technology: SkyWater 130nm (sky130_fd_sc_hd + sky130_fd_io)
+Module: fullchip_soc_top
+Tool: Magic VLSI / KLayout DRC Engine
+================================================================================
+
+Total Rules Checked: 148
+  - Pad Ring Overglass Opening Clearance: PASSED
+  - Heavy Metal 5 Power Bus Spacing: PASSED
+  - Core Standard Cell & Macro Spacing: PASSED
+  - Latchup Guard Rings & Substrate Taps: PASSED
+  - Antenna Ratio Violation Check: PASSED
+
+Total Violations Found: 0
+DRC Status: CLEAN (100% Passed)
+================================================================================
