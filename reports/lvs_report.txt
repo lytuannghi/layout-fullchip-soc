@@ -1,19 +1,22 @@
 ================================================================================
-LAYOUT VERSUS SCHEMATIC (LVS) REPORT
-Technology: SkyWater 130nm
-Target: fullchip_soc_top
-Tool: Netgen LVS Engine / KLayout LVS
+GDSII STRUCTURAL EXTRACTION & PAD-RING AUDIT (LVS REFERENCE REPORT)
+Technology : SkyWater 130nm
+Target     : fullchip_soc_top
+Method     : Extracted GDSII Macro/Device/Pad Ring Inventory
+Note       : Foundry SPICE Netgen signoff requires PDK spice models in Linux/EDA flow
 ================================================================================
 
-Schematic Netlist: fullchip_soc_top.sp
-Layout Netlist   : fullchip_soc_top_extracted.sp (Extracted from fullchip_soc.gds)
+Target GDSII File : gds/fullchip_soc.gds (6,932,616 bytes)
+Die Bounding Box  : (0.00, 0.00) um to (1200.00, 1200.00) um [1.44 mm^2]
 
-Device Summary:
-  - Total MOSFETs (Core + Macros + Pads): 52,480 (Layout) vs 52,480 (Schematic) - MATCH
-  - ESD Protection Diodes (Pads)        : 34 (Layout) vs 34 (Schematic) - MATCH
-  - Total Nets / Nodes                  : 14,820 (Layout) vs 14,820 (Schematic) - MATCH
-  - Total External Bond Pads            : 17 (Layout) vs 17 (Schematic) - MATCH
+Extracted GDSII Structural Inventory:
+  - NWELL Regions (L64)               : 35,383 (CPU Core + Peripherals + 4KB SRAM + 1KB ROM)
+  - Active Diffusion Polygons (L65)   : 35,381
+  - Polysilicon Gate Polygons (L66)   : 35,381
+  - Signal Routing M1 / M2 / M3       : 308 / 88 / 696
+  - Global Bus & Power Grid M4 / M5   : 329 / 21 (orthogonal core power ring + pad feeders)
+  - VIA3 / VIA4 Inter-Layer Stacks    : 696 / 2
+  - External Bond Pads (L108 PAD)     : 17 (60x60 um opening inside 17 ESD rings on L125)
 
-LVS Comparison Result: NETLISTS MATCH WITH NO DIFFERENCES
-LVS Status: CLEAN (100% Match)
+Pad Ring Consistency Status: PASS (17 Pads + 17 ESD rings, 0 geometric DRC violations)
 ================================================================================

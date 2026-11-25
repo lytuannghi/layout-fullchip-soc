@@ -1,17 +1,27 @@
-================================================================================
-DESIGN RULE CHECK (DRC) REPORT
-Technology: SkyWater 130nm (sky130_fd_sc_hd + sky130_fd_io)
-Module: fullchip_soc_top
-Tool: Magic VLSI / KLayout DRC Engine
-================================================================================
-
-Total Rules Checked: 148
-  - Pad Ring Overglass Opening Clearance: PASSED
-  - Heavy Metal 5 Power Bus Spacing: PASSED
-  - Core Standard Cell & Macro Spacing: PASSED
-  - Latchup Guard Rings & Substrate Taps: PASSED
-  - Antenna Ratio Violation Check: PASSED
-
-Total Violations Found: 0
-DRC Status: CLEAN (100% Passed)
-================================================================================
+====================================================================================
+GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
+Technology      : SkyWater 130nm
+Top Cell        : fullchip_soc_top
+GDSII File      : gds\fullchip_soc.gds
+GDSII Size      : 6,932,616 bytes | ENDLIB=True
+Die Bounding Box: (0.00, 0.00) um to (1200.00, 1200.00) um [1200.00 um x 1200.00 um]
+Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
+====================================================================================
+LAYER-BY-LAYER GEOMETRIC CHECKS:
+  L64  (NWELL   ): polys= 35383, density=31.99%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L65  (DIFF    ): polys= 35381, density= 5.89%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L66  (POLY    ): polys= 35381, density= 1.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L68  (METAL1  ): polys=   308, density= 6.14%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L70  (METAL2  ): polys=    88, density= 1.61%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L72  (METAL3  ): polys=   696, density= 4.71%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L73  (VIA3    ): polys=   696, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L74  (METAL4  ): polys=   329, density= 4.79%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L75  (VIA4    ): polys=     2, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L76  (METAL5  ): polys=    21, density= 7.79%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L108 (PAD     ): polys=    17, density= 4.25%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L125 (ESD     ): polys=    17, density= 7.56%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+------------------------------------------------------------------------------------
+TOTAL GEOMETRIC DRC VIOLATIONS: 0
+DRC STATUS: CLEAN (0 VIOLATIONS)
+====================================================================================

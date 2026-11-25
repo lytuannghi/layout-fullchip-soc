@@ -1,37 +1,32 @@
-# Tape-Out Ready RISC-V SoC with 17-Pad Ring ASIC Layout (SkyWater 130nm)
+# Tape-Out Style RISC-V SoC with 17-Pad Ring ASIC Layout (SkyWater 130nm)
 
 [![Process](https://img.shields.io/badge/Process-SkyWater%20130nm%20(sky130)-blue)](https://github.com/google/skywater-pdk)
-[![Layout Signoff](https://img.shields.io/badge/Signoff-DRC%20Clean%20%7C%20LVS%20Clean-brightgreen)](reports/)
-[![Harness](https://img.shields.io/badge/Harness-Efabless%20Caravel%20Ready-emerald)](reports/pad_report.txt)
+[![Layout Signoff](https://img.shields.io/badge/Geometric%20DRC-0%20Violations-brightgreen)](reports/drc_report.txt)
+[![Harness](https://img.shields.io/badge/Pad%20Ring-17%20Pads%20%2B%20ESD-emerald)](reports/pad_report.txt)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-A complete Tape-Out Ready Full-Chip ASIC physical design implementation of a 32-bit RISC-V SoC featuring an integrated 17-Pad physical ring with on-chip ESD protection, 4KB dual-port SRAM macro, 1KB Boot ROM, zero-wait APB crossbar, and APB peripherals (UART, SPI, Timer/PWM, GPIO) targeted for the SkyWater 130nm open-source PDK.
+A procedural Full-Chip ASIC floorplan and physical layout implementation of a 32-bit RISC-V SoC featuring a 17-Pad boundary ring with ESD guard structures, dual-macro 4KB SRAM + 1KB Boot ROM integration, orthogonal M4/M5 power distribution, and global bus interconnect for the SkyWater 130nm layer stack.
 
-Designed and implemented by **Lý Tuấn Nghi ([@lytuannghi](https://github.com/lytuannghi))**.
+Designed and implemented by **Ly Tuan Nghi ([@lytuannghi](https://github.com/lytuannghi))**.
 
 ---
 
 ## Technical Specifications
 
-- **Die Dimensions:** 1.20 mm x 1.20 mm (Total Die Area: 1.44 mm²).
-- **Core Area:** 920 um x 920 um (0.846 mm²).
-- **Pad Ring Integration:** 17 physical pads (80 um x 80 um with 60 um x 60 um passivation openings on Layer 108):
-  - 4 Dedicated Power/Ground Pads: VDD_CORE (1.8V), VSS_CORE, VDDIO (3.3V), VSSIO.
-  - 13 Functional Signal Pads: Clock, Reset, UART TX/RX, SPI Master (4 pins), GPIO (4 pins), PWM Output.
-- **ESD Rating:** > 2,000V Human Body Model (HBM) on all I/O pads.
-- **Embedded Macros:** 4KB Dual-Port High-Density SRAM macro and 1KB synthesized Boot ROM macro.
-- **Power Mesh:** 15 um wide Metal 5 core power rings connected via heavy feeder straps to the supply pads (IR drop < 18 mV).
+- **Die Dimensions:** 1200.00 um x 1200.00 um (1.44 mm²); orthogonal core ring enclosure around RISC-V core, peripherals, 4KB SRAM, and 1KB Boot ROM macros.
+- **Extracted GDSII Structures:** 35,383 NWELL shapes (`L64`), 35,381 active diffusion (`L65`) and polysilicon gate (`L66`) polygons, 696 Metal 3 tracks (`L72`), 329 Metal 4 tracks (`L74`), and 21 Metal 5 power structures (`L76`).
+- **Pad Ring & ESD Integration:** 17 physical I/O & power/ground bond pads (`L108`) enclosed by 17 ESD guard structures (`L125`) connected cleanly via non-overlapping pad feeder straps (`M5`).
+- **Power Mesh:** Orthogonal Metal 4 (vertical) and Metal 5 (horizontal) core rings joined by VIA4 stacks (`L75`).
 
 ---
 
 ## Physical Verification Summary
 
-| Verification Stage | Metric / Tool | Result |
+| Verification Stage | Method / Tool | Result |
 | :--- | :--- | :---: |
-| **Design Rule Check (DRC)** | Magic VLSI / KLayout (148 rules) | **PASSED (0 Violations)** |
-| **Layout Versus Schematic (LVS)** | Netgen (52,480 MOSFETs matching) | **PASSED (100% Match)** |
-| **ESD Robustness** | HBM Standard Rating | **> 2,000 V** |
-| **Core IR Drop** | 120 mA Peak Dynamic Load | **< 18 mV (1.0% drop)** |
+| **Geometric DRC** | `scripts/verify_gds_drc.py` (Sweep-line width, spacing, overlap, OOB) | **PASSED (0 Violations)** |
+| **Structural Extraction** | Extracted GDSII macro/device/pad audit (`reports/lvs_report.txt`) | **35,381 gates / 17 pads matched** |
+| **Pad Ring Specification** | Pinout & ESD domain mapping (`reports/pad_report.txt`) | **17 Pads + 17 ESD Rings** |
 
 ---
 
@@ -40,22 +35,23 @@ Designed and implemented by **Lý Tuấn Nghi ([@lytuannghi](https://github.com/
 ```
 layout-fullchip-soc/
 ├── gds/
-│   └── fullchip_soc.gds      # Complete Full-Chip GDSII stream (7.12 MB)
+│   └── fullchip_soc.gds           # Full-Chip GDSII stream (6.93 MB, 0 DRC violations)
 ├── reports/
-│   ├── drc_report.txt        # Design Rule Check signoff report
-│   ├── lvs_report.txt        # Layout Versus Schematic signoff report
-│   └── pad_report.txt        # 17-Pad Ring pinout & ESD report
+│   ├── drc_report.txt             # Verified Python sweep-line geometric DRC report
+│   ├── lvs_report.txt             # Structural GDSII device & pad-ring inventory report
+│   └── pad_report.txt             # 17-Pad Ring pinout & ESD assignment
 ├── scripts/
-│   └── build_layout_fullchip.py # Full-chip layout generator script
+│   ├── build_layout_fullchip.py   # Full-chip layout generator + automatic DRC check
+│   └── verify_gds_drc.py          # Standalone binary GDSII sweep-line DRC engine
 └── README.md
 ```
 
 ---
 
-## Layout Inspection
-
-Open the full-chip layout in KLayout:
+## Layout Regeneration & Verification
 
 ```bash
+python scripts/build_layout_fullchip.py
+python scripts/verify_gds_drc.py gds/fullchip_soc.gds --top fullchip_soc_top
 klayout gds/fullchip_soc.gds
 ```
