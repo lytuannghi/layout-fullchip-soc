@@ -10,45 +10,7 @@ import random
 from verify_gds_drc import verify_gds
 
 
-class GDSWriter:
-    def __init__(self, filename, libname="FULLCHIP_SOC_LIB"):
-        self.filename = filename
-        self.f = open(filename, "wb")
-        self.write_record(0x0002, struct.pack(">h", 600))
-        self.write_record(0x0102, b"\x00" * 24)
-        nb = (libname + "\x00").encode("ascii")
-        if len(nb) % 2 != 0:
-            nb += b"\x00"
-        self.write_record(0x0206, nb)
-        self.write_record(0x0305, struct.pack(">dd", 0.001, 1e-9))
-
-    def write_record(self, rec_type, data=b""):
-        self.f.write(struct.pack(">HH", 4 + len(data), rec_type))
-        if data:
-            self.f.write(data)
-
-    def start_structure(self, strname):
-        self.write_record(0x0502, b"\x00" * 24)
-        nb = (strname + "\x00").encode("ascii")
-        if len(nb) % 2 != 0:
-            nb += b"\x00"
-        self.write_record(0x0606, nb)
-
-    def end_structure(self):
-        self.write_record(0x0700)
-
-    def add_box(self, layer, datatype, x1, y1, x2, y2):
-        coords = [int(x1), int(y1), int(x2), int(y1), int(x2), int(y2), int(x1), int(y2), int(x1), int(y1)]
-        self.write_record(0x0800)
-        self.write_record(0x0d02, struct.pack(">h", layer))
-        self.write_record(0x0e02, struct.pack(">h", datatype))
-        self.write_record(0x1003, struct.pack(f">{len(coords)}i", *coords))
-        self.write_record(0x1100)
-
-    def close(self):
-        self.write_record(0x0400)
-        self.f.close()
-
+from build_layout_engine import GDSWriter, export_lef_def
 
 def build_fullchip_layout(out_path, report_path):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -127,10 +89,10 @@ def build_fullchip_layout(out_path, report_path):
         cx = CORE_X1 + 32000
         while cx < CORE_X2 - 36000:
             cw = random.choice([2040, 2720, 3400, 4080])
-            gds.add_box(L_NWELL, 0, cx, row_y + 1500, cx + cw, row_y + 2900)
             gds.add_box(L_DIFF, 0, cx + 200, row_y + 250, cx + cw - 200, row_y + 1150)
             gds.add_box(L_POLY, 0, cx + 500, row_y + 100, cx + 650, row_y + 2800)
             cx += cw
+        gds.add_box(L_NWELL, 0, CORE_X1 + 32000, row_y + 1500, cx, row_y + 2900)
 
     # 6. Deterministic Global Bus & CTS Routing Grid (Zero Overlaps)
     # Horizontal M3 channels
@@ -147,6 +109,23 @@ def build_fullchip_layout(out_path, report_path):
             ry1 = CORE_Y1 + 25000 + seg * 285000
             ry2 = ry1 + 260000
             gds.add_box(L_MET4, 0, rx, ry1, rx + 500, ry2)
+
+
+    for pname, px, py in pad_locations:
+        gds.add_text(L_PAD, px + PAD_SIZE // 2, py + PAD_SIZE // 2, pname, mag=4.5)
+    gds.add_text(L_MET5, (SRAM_X1+SRAM_X2)//2, (SRAM_Y1+SRAM_Y2)//2, "X_SRAM_4KB", mag=6.0)
+    gds.add_text(L_MET5, (ROM_X1+ROM_X2)//2, (ROM_Y1+ROM_Y2)//2, "BOOT_ROM_1KB", mag=5.5)
+    gds.add_text(L_MET5, DIE_SIZE // 2, CORE_Y1 + 140000, "X_RV32I_CORE", mag=6.0)
+    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    export_lef_def(
+        os.path.join(root_dir, "lef", "fullchip_soc_top.lef"),
+        os.path.join(root_dir, "def", "fullchip_soc_top.def"),
+        "fullchip_soc_top", DIE_SIZE, DIE_SIZE,
+        [(n, "inout" if "GPIO" in n or "VDD" in n or "VSS" in n else ("output" if any(k in n for k in ("TX","SCK","MOSI","CS","PWM")) else "input"), "met5", x, y, x+PAD_SIZE, y+PAD_SIZE) for n, x, y in pad_locations],
+        [("X_SRAM_4KB","sram_4kb",SRAM_X1,SRAM_Y1,SRAM_X2,SRAM_Y2),
+         ("BOOT_ROM_1KB","boot_rom_1kb",ROM_X1,ROM_Y1,ROM_X2,ROM_Y2),
+         ("X_RV32I_CORE","riscv_core",CORE_X1+30000,CORE_Y1+30000,CORE_X2-30000,550000)],
+    )
 
     gds.end_structure()
     gds.close()

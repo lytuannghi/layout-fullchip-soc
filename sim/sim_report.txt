@@ -1,0 +1,2 @@
+[SUMMARY] layout-fullchip-soc: 4 passed, 0 failed
+D:\CODE\GGANTIGRAVITY\layout-fullchip-soc\tb\tb_fullchip_soc.v:32: $finish called at 2665000 (1ps)

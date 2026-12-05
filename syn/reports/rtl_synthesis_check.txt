@@ -1,0 +1,19 @@
+================================================================================
+RTL SYNTHESIS READINESS & CONSTRAINT REPORT: layout-fullchip-soc
+Method : Static Verilog/SV Structural Parser + SDC Constraint Audit
+Note   : Foundry Gate-Level Netlist & STA require PDK Liberty (.lib) + Synopsys/OpenROAD
+================================================================================
+RTL Source Files Inspected : 1
+Code Lines (Non-Comment)   : 37
+Sequential Blocks          : 1
+Combinational Blocks       : 0
+Declared reg/logic Signals : 2
+
+MODULE BREAKDOWN:
+  rtl\fullchip_soc_top.v                        | modules=fullchip_soc_top             | loc=  37 | seq= 1 | comb= 0
+
+SDC CLOCK CONSTRAINTS:
+  fullchip_soc_top.sdc: port=clk | period=20.00 ns | target=50.00 MHz
+
+ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
+================================================================================

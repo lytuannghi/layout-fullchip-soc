@@ -1,14 +1,14 @@
 ====================================================================================
 GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
 Technology      : SkyWater 130nm
-Top Cell        : fullchip_soc_top
+Top Cell        : fullchip_soc_top (Hierarchy Cells: 1)
 GDSII File      : gds\fullchip_soc.gds
-GDSII Size      : 6,932,616 bytes | ENDLIB=True
+GDSII Size      : 4,677,670 bytes | Polygons=73,066 | Labels=20 | ENDLIB=True
 Die Bounding Box: (0.00, 0.00) um to (1200.00, 1200.00) um [1200.00 um x 1200.00 um]
 Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
 ====================================================================================
 LAYER-BY-LAYER GEOMETRIC CHECKS:
-  L64  (NWELL   ): polys= 35383, density=31.99%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L64  (NWELL   ): polys=   129, density=31.99%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L65  (DIFF    ): polys= 35381, density= 5.89%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L66  (POLY    ): polys= 35381, density= 1.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L68  (METAL1  ): polys=   308, density= 6.14%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
@@ -22,6 +22,7 @@ LAYER-BY-LAYER GEOMETRIC CHECKS:
   L125 (ESD     ): polys=    17, density= 7.56%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
 ------------------------------------------------------------------------------------
-TOTAL GEOMETRIC DRC VIOLATIONS: 0
-DRC STATUS: CLEAN (0 VIOLATIONS)
+TOTAL GEOMETRIC DRC VIOLATIONS : 0
+SIGN-OFF GEOMETRIC VERDICT     : CLEAN - 0 VIOLATIONS
+Note: Foundry Magic/KLayout tape-out DRC uses PDK tech decks for full boolean rules.
 ====================================================================================

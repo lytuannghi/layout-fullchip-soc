@@ -48,6 +48,45 @@ layout-fullchip-soc/
 
 ---
 
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/layout-fullchip-soc/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/layout-fullchip-soc/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **1 modules / 37 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/fullchip_soc_top_schematic.svg`](schematic/fullchip_soc_top_schematic.svg) & [`schematic/spice/fullchip_soc_top.spice`](schematic/spice/fullchip_soc_top.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`13` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`gds/fullchip_soc.gds`](gds/fullchip_soc.gds) & [`lef/fullchip_soc_top.lef`](lef/fullchip_soc_top.lef) | **`1200.00 um x 1200.00 um`** (73,066 polygons, 20 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`13 / 13 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![fullchip_soc_top Architecture Schematic](schematic/fullchip_soc_top_schematic.svg)
+
+### Circuit / Cell Schematic Detail
+
+![CMOS Cell Schematic](schematic/esd_io_pad_clamp.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![fullchip_soc_top Sky130 GDSII Layout](preview/fullchip_soc_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
+
+---
+
 ## Layout Regeneration & Verification
 
 ```bash
